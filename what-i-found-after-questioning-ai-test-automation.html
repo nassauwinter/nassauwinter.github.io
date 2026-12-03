@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="YFH5DTSnExBoCgCb0-vfu4gGdXLdSpx4n8xD8Jxr0NQ">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (_) {}
+    </script>
+    <title>Agentic Testing: What Works and What's Still Missing · Petr was here</title>
+    <meta name="description" content="Looking at Lynqa and Bug0, agent-driven test execution, cached actions, and the problem of keeping test scenarios in two places.">
+    <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html">    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Petr was here">
+    <meta property="og:title" content="Agentic Testing: What Works and What&#39;s Still Missing · Petr was here">
+    <meta property="og:description" content="Looking at Lynqa and Bug0, agent-driven test execution, cached actions, and the problem of keeping test scenarios in two places.">
+<meta property="og:url" content="https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html">    <meta property="og:locale" content="en_US">
+    <link rel="alternate" hreflang="ru" href="https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html">
+    <link rel="alternate" hreflang="en" href="https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Agentic Testing: What Works and What&#39;s Still Missing · Petr was here">
+    <meta name="twitter:description" content="Looking at Lynqa and Bug0, agent-driven test execution, cached actions, and the problem of keeping test scenarios in two places.">
+<link rel="alternate" href="https://nassauwinter.github.io/feeds/all.atom.xml" type="application/atom+xml" title="Petr was here"><link rel="alternate" href="https://nassauwinter.github.io/feeds/all.rss.xml" type="application/rss+xml" title="Petr was here">    <link rel="icon" type="image/svg+xml" href="/theme/favicon.svg">
+    <link rel="stylesheet" href="/theme/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="https://nassauwinter.github.io/">Petr was here</a>
+            <div class="header-controls">
+                <span class="language-switch" role="group" aria-label="Language">
+                    <strong aria-current="page">EN</strong><a href="/ru/what-i-found-after-questioning-ai-test-automation.html" lang="ru">RU</a>
+                </span>
+                <span class="theme-switch" role="group" aria-label="Theme">
+                    <button class="theme-option" type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                    </button>
+                    <button class="theme-option" type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+                    </button>
+                </span>
+            </div>
+            <nav aria-label="Main navigation">
+                <div class="nav-primary">
+                    <a class="nav-home" href="https://nassauwinter.github.io/">Notes</a>
+                </div>
+                <div class="nav-actions">
+<a class="nav-page" href="https://nassauwinter.github.io/pages/about-petrs.html">About me</a><a class="nav-social" href="https://www.linkedin.com/in/nassauwinter/" target="_blank" rel="me noopener">LinkedIn</a>                </div>
+            </nav>
+        </div>
+    </header>
+    <main id="content" class="site-main">
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html#blogposting", "@type": "BlogPosting", "author": {"@id": "https://nassauwinter.github.io/#person", "@type": "Person", "alternateName": ["\u041f\u0451\u0442\u0440 \u0428\u0430\u0440\u0430\u043f\u0435\u043d\u043a\u043e", "Nassau Winter", "nassauwinter"], "name": "Petr Sharapenko", "sameAs": ["https://github.com/nassauwinter", "https://www.linkedin.com/in/nassauwinter/"], "url": "https://nassauwinter.github.io/pages/about-petrs.html"}, "datePublished": "2026-12-03T21:41:00+01:00", "description": "Looking at Lynqa and Bug0, agent-driven test execution, cached actions, and the problem of keeping test scenarios in two places.", "headline": "Agentic Testing: What Works and What\u0027s Still Missing", "inLanguage": "en", "isPartOf": {"@id": "https://nassauwinter.github.io/#blog-en"}, "mainEntityOfPage": "https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html", "url": "https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html"}</script>
+<article class="article">
+    <header class="article-header">
+        <a class="back-link" href="https://nassauwinter.github.io/">← All writing</a>
+        <div class="post-meta"><time datetime="2026-12-03T21:41:00+01:00">Thu 03 December 2026</time><span>QA</span><a href="https://nassauwinter.github.io/pages/about-petrs.html">Petr Sharapenko</a></div>
+        <h1>Agentic Testing: What Works and What's Still Missing</h1>
+        <nav aria-label="Article translations" class="article-translations">
+            <a lang="ru" hreflang="ru" href="/ru/what-i-found-after-questioning-ai-test-automation.html">RU</a>
+        </nav>
+<p class="article-deck"><p>Looking at Lynqa and Bug0, agent-driven test execution, cached actions, and the problem of keeping test scenarios in two places.</p></p>    </header>
+    <div class="prose"><p>In my previous article, <a href="https://nassauwinter.github.io/are-we-automating-the-wrong-part-of-testing.html">Are We Automating the Wrong Part of Testing?</a>, I wondered why we mostly use AI to write automated tests instead of letting it execute test scenarios directly.</p>
+<p>After writing it, I became curious whether tools built around this idea already existed. I did a bit of research and came across two projects: Bug0 and Lynqa. Both are interesting in their own ways, and some of their technical decisions made me think more about where agentic testing could go.</p>
+<p>I should say up front that I haven't used either tool yet. What I want to look at here is the approaches their developers describe.</p>
+<h2>Lynqa – executing test scenarios with an agent</h2>
+<p>Lynqa, a project by Smartesting, turned out to be quite close to the approach I described in my previous article.</p>
+<p>In particular, it can execute test scenarios that already exist in the Xray test management system. That means we don't need to create a separate set of automated tests. The agent takes an existing scenario, executes it, and reports the results.</p>
+<p>I think this really matters. In my previous article, I pointed out that traditional test automation often leaves us with two sources of truth: the test management system and the automated test code. Here, the agent executes the scenario we already have.</p>
+<p>At the same time, such execution may take longer than running a test manually, and considerably longer than running a test script. But it's still automation that doesn't require a person to participate in every run.</p>
+<p>So can we reduce the cost and time of executing these scenarios repeatedly?</p>
+<h2>Bug0 – why should an agent solve the same problem twice?</h2>
+<p>Another interesting project is Bug0 QA Agent, an open-source library for agentic testing built on Playwright.</p>
+<p>Two technical decisions caught my attention: caching the agent's actions and using multiple LLMs to verify results.</p>
+<h3>Caching</h3>
+<p>If an agent has already performed an action successfully, why should it have to figure out how to do the same thing all over again?</p>
+<p>In Bug0, successfully executed individual actions can be cached and replayed through Playwright in later runs. Replaying such an action doesn't require another LLM call. If a cached action stops working, the system can turn to the agent again.</p>
+<p>Essentially, this is a hybrid approach to automation, where part of the test scenario is executed by an agent and part by regular program code.</p>
+<p>It's worth remembering, though, that this optimization comes with some loss of flexibility. We can replay actions that our deterministic executor knows how to perform. More complex scenarios may still require full agentic execution.</p>
+<p>I'm curious how this approach will evolve. Will cheaper models be used when a cached action can no longer be replayed? Trying a cheaper model first seems logical to me, and if it can't handle the problem, the task could be passed to a more capable model.</p>
+<h3>Verifying results with multiple models</h3>
+<p>Another interesting Bug0 feature is the use of multiple LLMs to check expected results.</p>
+<p>Claude and Gemini independently evaluate an assertion, and when their verdicts disagree, a third model can act as an arbiter.</p>
+<p>I like the idea of separating test execution from verification. Using different models could let us benefit from their respective strengths and reduce the impact of mistakes made by any single model.</p>
+<p>I'd also be interested to know whether we could get a similar effect from several independent sessions of the same model, each given different context or a different role.</p>
+<p>Of course, agreement between several models doesn't guarantee that the result is correct. Still, I find the idea interesting.</p>
+<h2>So where should the test scenario live?</h2>
+<p>There's one thing about the Bug0 QA Agent approach that I'm not particularly fond of.</p>
+<p>Although the agent's actions are described in natural language, the tests themselves are defined through a TypeScript API.</p>
+<p>Technically, that's different from using something like BDD. But from a test organization perspective, I see a similar problem.</p>
+<p><img alt="Three QA engineers labeled TMS, BDD, and Code point at one another beneath “Single Source of Truth.”" src="https://nassauwinter.github.io/images/agentic-testing/single-source-of-truth.webp"></p>
+<p>If a company already uses a test management system, it may have to describe and maintain the same scenario in two places. Whether the second description is written in Python, TypeScript, Gherkin, or another format doesn't really matter.</p>
+<p>We still have to keep two representations of the same test scenario in sync.</p>
+<p>Of course, we could build an integration that retrieves scenarios from an external system. But I'd find it much more interesting to have that capability directly in the execution tool.</p>
+<h2>Bug0 Studio and the history of record-and-replay automation</h2>
+<p>Bug0 also has a separate product, Bug0 Studio, which lets users create test scenarios without writing code, including by recording their actions.</p>
+<p>This could be very convenient for some teams, especially those willing to adopt, or already using, the Bug0 ecosystem. But recording user actions and replaying them later is hardly a new idea.</p>
+<p>Katalon Studio is one example that comes to mind.</p>
+<p>In my view, one of the biggest historical challenges with record-and-replay hasn't been creating automated tests. It's been maintaining them.</p>
+<p>Imagine recording several dozen test scenarios, each interacting with the same UI element. Even a small change to that element could potentially break many tests.</p>
+<p>One advantage of well-designed script-based automation is the ability to reuse functionality. If interaction with that UI element is encapsulated in a shared test framework component, fixing that component in one place can restore all the tests that depend on it.</p>
+<p>To be fair, tools such as Katalon Studio also offer ways to reuse functionality. And newer versions already use AI to recover from broken locators.</p>
+<p>So I think AI gives record-and-replay tools an opportunity to solve some of the problems that have historically limited their usefulness.</p>
+<h2>What's next?</h2>
+<p>Lynqa and Bug0 show two interesting directions for agentic testing.</p>
+<p>The former demonstrates direct execution of existing test scenarios. The latter shows how cached replay of individual actions can reduce the cost of agentic execution.</p>
+<p>Now I'd like to see these approaches move closer together.</p>
+<p>In theory, a scenario initially executed by an agent could gradually turn into a regular test script as more information is collected and the product becomes more stable. Meanwhile, the original description of the test scenario could remain in one place.</p>
+<p>Then we wouldn't necessarily have to choose between agentic and script-based testing when creating a scenario. The choice could depend on execution cost, the flexibility we need, and how stable the functionality under test is.</p>
+<p>But that's a topic for another article.</p>
+<hr>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://www.smartesting.com/en/lynqa/faq/">Lynqa – Smartesting FAQ</a></li>
+<li><a href="https://github.com/bug0inc/qa-agent">Bug0 QA Agent – GitHub</a></li>
+<li><a href="https://docs.bug0.com/">Bug0 Studio – Documentation</a></li>
+<li><a href="https://docs.katalon.com/katalon-studio/record-and-spy/webui-record-and-spy-utilities/create-test-cases-with-record-and-playback-in-katalon-studio">Katalon Studio – Record and Playback</a></li>
+<li><a href="https://docs.katalon.com/katalon-studio/maintain-tests/self-healing-tests-in-katalon-studio">Katalon Studio – Self-healing</a></li>
+</ul></div>
+<footer class="article-tags"><span>Filed under</span><span class="tag">QA</span><span class="tag">AI</span><span class="tag">Test Automation</span><span class="tag">AI Agents</span></footer></article>
+    </main>
+    <footer class="site-footer">
+        <span>© Petr Sharapenko · Petr was here</span>
+        <span>Made for curious minds.</span>
+    </footer>
+    <script src="/theme/js/header.js" defer></script>
+    <script src="/theme/js/theme.js" defer></script>
+</body>
+</html>

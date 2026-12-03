@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="YFH5DTSnExBoCgCb0-vfu4gGdXLdSpx4n8xD8Jxr0NQ">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (_) {}
+    </script>
+    <title>Агентное тестирование: что уже работает, а что ещё предстоит решить · Petr was here</title>
+    <meta name="description" content="Lynqa, Bug0 и вопросы об агентном исполнении, кэшировании шагов и едином источнике тестовых сценариев.">
+    <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html">    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Petr was here">
+    <meta property="og:title" content="Агентное тестирование: что уже работает, а что ещё предстоит решить · Petr was here">
+    <meta property="og:description" content="Lynqa, Bug0 и вопросы об агентном исполнении, кэшировании шагов и едином источнике тестовых сценариев.">
+<meta property="og:url" content="https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html">    <meta property="og:locale" content="ru_RU">
+    <link rel="alternate" hreflang="en" href="https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html">
+    <link rel="alternate" hreflang="ru" href="https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Агентное тестирование: что уже работает, а что ещё предстоит решить · Petr was here">
+    <meta name="twitter:description" content="Lynqa, Bug0 и вопросы об агентном исполнении, кэшировании шагов и едином источнике тестовых сценариев.">
+<link rel="alternate" href="https://nassauwinter.github.io/ru/feeds/all.atom.xml" type="application/atom+xml" title="Petr was here"><link rel="alternate" href="https://nassauwinter.github.io/ru/feeds/all.rss.xml" type="application/rss+xml" title="Petr was here">    <link rel="icon" type="image/svg+xml" href="/theme/favicon.svg">
+    <link rel="stylesheet" href="/theme/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#content">К содержимому</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="https://nassauwinter.github.io/ru/">Petr was here</a>
+            <div class="header-controls">
+                <span class="language-switch" role="group" aria-label="Язык">
+                    <a href="/what-i-found-after-questioning-ai-test-automation.html" lang="en">EN</a><strong aria-current="page">RU</strong>
+                </span>
+                <span class="theme-switch" role="group" aria-label="Тема">
+                    <button class="theme-option" type="button" data-theme-choice="light" aria-label="Светлая тема" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                    </button>
+                    <button class="theme-option" type="button" data-theme-choice="dark" aria-label="Тёмная тема" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+                    </button>
+                </span>
+            </div>
+            <nav aria-label="Основная навигация">
+                <div class="nav-primary">
+                    <a class="nav-home" href="https://nassauwinter.github.io/ru/">Статьи</a>
+                </div>
+                <div class="nav-actions">
+<a class="nav-page" href="https://nassauwinter.github.io/ru/pages/about-petrs.html">Обо мне</a><a class="nav-social" href="https://www.linkedin.com/in/nassauwinter/" target="_blank" rel="me noopener">LinkedIn</a>                </div>
+            </nav>
+        </div>
+    </header>
+    <main id="content" class="site-main">
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html#blogposting", "@type": "BlogPosting", "author": {"@id": "https://nassauwinter.github.io/#person", "@type": "Person", "alternateName": ["\u041f\u0451\u0442\u0440 \u0428\u0430\u0440\u0430\u043f\u0435\u043d\u043a\u043e", "Nassau Winter", "nassauwinter"], "name": "Petr Sharapenko", "sameAs": ["https://github.com/nassauwinter", "https://www.linkedin.com/in/nassauwinter/"], "url": "https://nassauwinter.github.io/pages/about-petrs.html"}, "datePublished": "2026-12-03T21:41:00+01:00", "description": "Lynqa, Bug0 \u0438 \u0432\u043e\u043f\u0440\u043e\u0441\u044b \u043e\u0431 \u0430\u0433\u0435\u043d\u0442\u043d\u043e\u043c \u0438\u0441\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0438, \u043a\u044d\u0448\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0438 \u0448\u0430\u0433\u043e\u0432 \u0438 \u0435\u0434\u0438\u043d\u043e\u043c \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0435 \u0442\u0435\u0441\u0442\u043e\u0432\u044b\u0445 \u0441\u0446\u0435\u043d\u0430\u0440\u0438\u0435\u0432.", "headline": "\u0410\u0433\u0435\u043d\u0442\u043d\u043e\u0435 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435: \u0447\u0442\u043e \u0443\u0436\u0435 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442, \u0430 \u0447\u0442\u043e \u0435\u0449\u0451 \u043f\u0440\u0435\u0434\u0441\u0442\u043e\u0438\u0442 \u0440\u0435\u0448\u0438\u0442\u044c", "inLanguage": "ru", "isPartOf": {"@id": "https://nassauwinter.github.io/#blog-ru"}, "mainEntityOfPage": "https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html", "url": "https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html"}</script>
+<article class="article">
+    <header class="article-header">
+        <a class="back-link" href="https://nassauwinter.github.io/ru/">← Все статьи</a>
+        <div class="post-meta"><time datetime="2026-12-03T21:41:00+01:00">Thu 03 December 2026</time><span>QA</span><a href="https://nassauwinter.github.io/ru/pages/about-petrs.html">Пётр Шарапенко</a></div>
+        <h1>Агентное тестирование: что уже работает, а что ещё предстоит решить</h1>
+        <nav aria-label="Переводы статьи" class="article-translations">
+            <a lang="en" hreflang="en" href="/what-i-found-after-questioning-ai-test-automation.html">EN</a>
+        </nav>
+<p class="article-deck"><p>Lynqa, Bug0 и вопросы об агентном исполнении, кэшировании шагов и едином источнике тестовых сценариев.</p></p>    </header>
+    <div class="prose"><p>В своей предыдущей статье <a href="https://nassauwinter.github.io/ru/are-we-automating-the-wrong-part-of-testing.html">«Мы автоматизируем не ту часть тестирования?»</a> я рассуждал о том, почему мы используем AI преимущественно для написания автоматизированных тестов, вместо того чтобы доверить ему непосредственное исполнение тестовых сценариев.</p>
+<p>После написания статьи мне стало интересно, существуют ли уже инструменты, реализующие подобный подход. Немного поисследовав, я обратил внимание на два проекта: Bug0 и Lynqa. Каждый из них интересен по-своему, и некоторые технические решения заставили меня дополнительно задуматься о перспективах агентного тестирования.</p>
+<p>Сразу скажу, что я пока не использовал эти инструменты. В этой заметке мне хотелось бы рассмотреть именно подходы, которые заявляют их разработчики.</p>
+<h2>Lynqa – агентное исполнение тестовых сценариев</h2>
+<p>Проект Lynqa от компании Smartesting оказался достаточно близок к тому подходу, который я описывал в предыдущей статье.</p>
+<p>В частности, этот продукт позволяет исполнять тестовые сценарии, уже существующие в системе тест-менеджмента Xray. Таким образом, нам не требуется создавать отдельный набор автоматизированных тестов. Агент получает существующий тестовый сценарий, выполняет его и предоставляет результаты.</p>
+<p>Мне кажется, что это действительно важно. В предыдущей статье я подсветил, что при традиционном подходе к автоматизации у нас есть два источника правды: система тест-менеджмента и сам код автотеста. Здесь же агент выступает в качестве исполнителя уже существующего сценария.</p>
+<p>При этом такое исполнение может занимать больше времени, чем выполнение теста человеком, и значительно больше, чем исполнение тестового скрипта. Но это всё ещё автоматизация, которая не требует непосредственного участия человека в каждом запуске.</p>
+<p>А можно ли сократить стоимость и время повторного исполнения таких сценариев?</p>
+<h2>Bug0 – зачем агенту дважды решать одну и ту же задачу?</h2>
+<p>Другой интересный проект – это Bug0 QA Agent, open-source библиотека для агентного тестирования на базе Playwright.</p>
+<p>В нём моё внимание привлекли два технических решения: кэширование действий агента и использование нескольких LLM для верификации результатов.</p>
+<h3>Кэширование</h3>
+<p>Если агент однажды успешно выполнил определённое действие, зачем ему ещё раз решать ту же задачу и выяснять, как это действие сделать?</p>
+<p>В Bug0 успешно выполненные отдельные действия могут кэшироваться и при последующих запусках воспроизводиться с использованием Playwright. Для выполнения такого действия не требуется обращение к LLM. Если кэшированное действие перестаёт работать, система может снова обратиться к агенту.</p>
+<p>По сути, это гибридный подход к автоматизации, при котором часть тестового сценария выполняется агентом, а часть – обычным программным кодом.</p>
+<p>При этом важно понимать, что такая оптимизация достигается за счёт некоторого ограничения гибкости. Мы можем воспроизвести те действия, которые способен выполнить наш детерминированный исполнитель. Более сложные сценарии всё ещё могут требовать полноценного агентного исполнения.</p>
+<p>Интересно, как дальше будет развиваться этот подход. Будут ли использоваться обращения к более дешёвым моделям при невозможности воспроизвести закэшированное действие? Обращение к более дешёвой модели выглядит логичным первым шагом, а если она не сможет справиться, можно передать задачу более мощной модели.</p>
+<h3>Верификация результатов несколькими моделями</h3>
+<p>Ещё одно интересное решение Bug0 – использование нескольких LLM для проверки ожидаемого результата.</p>
+<p>Claude и Gemini независимо оценивают результат assertion, а при расхождении их вердиктов может подключаться третья модель, выступающая в качестве арбитра.</p>
+<p>Мне нравится такая идея разделения исполнения теста и верификации его результата. Использование разных моделей потенциально позволяет задействовать их сильные стороны и уменьшить влияние ошибок отдельно взятой модели.</p>
+<p>Мне было бы интересно узнать, можно ли получить похожий эффект, используя несколько независимых сессий одной модели, но предоставляя им при этом различный контекст или определяя для них разные роли.</p>
+<p>Разумеется, консенсус нескольких моделей не гарантирует правильность результата. Но задумка интересная.</p>
+<h2>Так где же хранить тестовый сценарий?</h2>
+<p>В подходе Bug0 QA Agent есть момент, который мне не очень нравится.</p>
+<p>Несмотря на то что действия агента описываются естественным языком, сами тесты определяются через TypeScript API.</p>
+<p>Технически это отличается от использования, например, BDD, но с точки зрения организации тестирования я вижу здесь похожую проблему.</p>
+<p><img alt="Три QA-инженера с обозначениями TMS, BDD и Code указывают друг на друга под заголовком «Единый источник правды»." src="https://nassauwinter.github.io/ru/images/agentic-testing/single-source-of-truth.webp"></p>
+<p>Если в компании уже используется система тест-менеджмента, то тестовый сценарий приходится описывать и поддерживать в двух местах. И не так важно, используется ли для второго описания Python, TypeScript, Gherkin или какой-либо другой формат.</p>
+<p>Нужно по-прежнему поддерживать согласованность двух представлений одного тестового сценария.</p>
+<p>Разумеется, можно программно организовать получение сценариев из внешней системы. Но мне было бы гораздо интереснее видеть подобную возможность непосредственно в таком инструменте.</p>
+<h2>Bug0 Studio и опыт record-and-replay автоматизации</h2>
+<p>У Bug0 также существует отдельный продукт – Bug0 Studio, который позволяет создавать тестовые сценарии без написания кода, в том числе на основе записи действий пользователя.</p>
+<p>Это может быть очень удобно для некоторых команд, особенно если они готовы использовать или уже используют экосистему Bug0. Но сама идея записи действий пользователя и последующего их воспроизведения далеко не нова.</p>
+<p>В качестве примера можно вспомнить Katalon Studio.</p>
+<p>На мой взгляд, одной из основных сложностей подхода record-and-replay исторически было не столько создание автоматизированных тестов, сколько их дальнейшая поддержка.</p>
+<p>Представим, что мы записали несколько десятков тестовых сценариев, каждый из которых включает взаимодействие с одним и тем же элементом интерфейса. Даже небольшое изменение этого элемента потенциально может привести к падению множества тестов.</p>
+<p>Одним из преимуществ хорошо спроектированной скриптовой автоматизации как раз является возможность переиспользовать функциональность. И если взаимодействие с изменившимся элементом вынесено в общий компонент тестового фреймворка, то для восстановления работоспособности тестов достаточно исправить его в одном месте.</p>
+<p>Справедливости ради, подобные механизмы переиспользования существуют и в решениях вроде Katalon Studio. Плюс к тому, современные версии продукта уже используют AI для восстановления сломанных локаторов.</p>
+<p>Поэтому мне кажется, что с появлением AI инструменты record-and-replay получают возможность решить часть проблем, которые исторически ограничивали их применение.</p>
+<h2>Что дальше?</h2>
+<p>Lynqa и Bug0 демонстрируют два интересных направления развития агентного тестирования.</p>
+<p>Первый показывает возможность непосредственного исполнения существующих тестовых сценариев, второй – возможность сокращения затрат на агентное исполнение за счёт «кэшированного» воспроизведения отдельных действий.</p>
+<p>Теперь мне интересно увидеть дальнейшее сближение этих подходов.</p>
+<p>В теории сценарий, который изначально исполнялся агентом, по мере накопления данных и стабилизации тестируемого продукта мог бы постепенно становиться обычным тестовым скриптом. При этом исходное описание тестового сценария оставалось бы единым.</p>
+<p>Тогда нам не обязательно было бы выбирать между агентным и скриптовым тестированием на этапе создания тестового сценария. Этот выбор мог бы определяться стоимостью исполнения, необходимой гибкостью и стабильностью тестируемой функциональности.</p>
+<p>Но это уже тема для отдельной статьи.</p>
+<hr>
+<p><strong>Источники:</strong></p>
+<ul>
+<li><a href="https://www.smartesting.com/en/lynqa/faq/">Lynqa – Smartesting FAQ</a></li>
+<li><a href="https://github.com/bug0inc/qa-agent">Bug0 QA Agent – GitHub</a></li>
+<li><a href="https://docs.bug0.com/">Bug0 Studio – Documentation</a></li>
+<li><a href="https://docs.katalon.com/katalon-studio/record-and-spy/webui-record-and-spy-utilities/create-test-cases-with-record-and-playback-in-katalon-studio">Katalon Studio – Record and Playback</a></li>
+<li><a href="https://docs.katalon.com/katalon-studio/maintain-tests/self-healing-tests-in-katalon-studio">Katalon Studio – Self-healing</a></li>
+</ul></div>
+<footer class="article-tags"><span>Теги</span><span class="tag">QA</span><span class="tag">AI</span><span class="tag">Test Automation</span><span class="tag">AI Agents</span></footer></article>
+    </main>
+    <footer class="site-footer">
+        <span>© Пётр Шарапенко · Petr was here</span>
+        <span>Для любознательных.</span>
+    </footer>
+    <script src="/theme/js/header.js" defer></script>
+    <script src="/theme/js/theme.js" defer></script>
+</body>
+</html>
