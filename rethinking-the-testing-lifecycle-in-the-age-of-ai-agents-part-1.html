@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="YFH5DTSnExBoCgCb0-vfu4gGdXLdSpx4n8xD8Jxr0NQ">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (_) {}
+    </script>
+    <title>Rethinking the Testing Lifecycle in the Age of AI Agents — Part 1 · Petr was here</title>
+    <meta name="description" content="How AI Co-Testing could help preserve product knowledge gained during manual testing.">
+    <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Petr was here">
+    <meta property="og:title" content="Rethinking the Testing Lifecycle in the Age of AI Agents — Part 1 · Petr was here">
+    <meta property="og:description" content="How AI Co-Testing could help preserve product knowledge gained during manual testing.">
+<meta property="og:url" content="https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">    <meta property="og:locale" content="en_US">
+    <link rel="alternate" hreflang="ru" href="https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">
+    <link rel="alternate" hreflang="en" href="https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Rethinking the Testing Lifecycle in the Age of AI Agents — Part 1 · Petr was here">
+    <meta name="twitter:description" content="How AI Co-Testing could help preserve product knowledge gained during manual testing.">
+<link rel="alternate" href="https://nassauwinter.github.io/feeds/all.atom.xml" type="application/atom+xml" title="Petr was here"><link rel="alternate" href="https://nassauwinter.github.io/feeds/all.rss.xml" type="application/rss+xml" title="Petr was here">    <link rel="icon" type="image/svg+xml" href="/theme/favicon.svg">
+    <link rel="stylesheet" href="/theme/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="https://nassauwinter.github.io/">Petr was here</a>
+            <div class="header-controls">
+                <span class="language-switch" role="group" aria-label="Language">
+                    <strong aria-current="page">EN</strong><a href="/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html" lang="ru">RU</a>
+                </span>
+                <span class="theme-switch" role="group" aria-label="Theme">
+                    <button class="theme-option" type="button" data-theme-choice="light" aria-label="Light theme" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                    </button>
+                    <button class="theme-option" type="button" data-theme-choice="dark" aria-label="Dark theme" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+                    </button>
+                </span>
+            </div>
+            <nav aria-label="Main navigation">
+                <div class="nav-primary">
+                    <a class="nav-home" href="https://nassauwinter.github.io/">Notes</a>
+                </div>
+                <div class="nav-actions">
+<a class="nav-page" href="https://nassauwinter.github.io/pages/about-petrs.html">About me</a><a class="nav-social" href="https://www.linkedin.com/in/nassauwinter/" target="_blank" rel="me noopener">LinkedIn</a>                </div>
+            </nav>
+        </div>
+    </header>
+    <main id="content" class="site-main">
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html#blogposting", "@type": "BlogPosting", "author": {"@id": "https://nassauwinter.github.io/#person", "@type": "Person", "alternateName": ["\u041f\u0451\u0442\u0440 \u0428\u0430\u0440\u0430\u043f\u0435\u043d\u043a\u043e", "Nassau Winter", "nassauwinter"], "name": "Petr Sharapenko", "sameAs": ["https://github.com/nassauwinter", "https://www.linkedin.com/in/nassauwinter/"], "url": "https://nassauwinter.github.io/pages/about-petrs.html"}, "datePublished": "2026-12-19T00:00:00+01:00", "description": "How AI Co-Testing could help preserve product knowledge gained during manual testing.", "headline": "Rethinking the Testing Lifecycle in the Age of AI Agents \u2014 Part 1", "inLanguage": "en", "isPartOf": {"@id": "https://nassauwinter.github.io/#blog-en"}, "mainEntityOfPage": "https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html", "url": "https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html"}</script>
+<article class="article">
+    <header class="article-header">
+        <a class="back-link" href="https://nassauwinter.github.io/">← All writing</a>
+        <div class="post-meta"><time datetime="2026-12-19T00:00:00+01:00">Sat 19 December 2026</time><span>QA</span><a href="https://nassauwinter.github.io/pages/about-petrs.html">Petr Sharapenko</a></div>
+        <h1>Rethinking the Testing Lifecycle in the Age of AI Agents — Part 1</h1>
+        <nav aria-label="Article translations" class="article-translations">
+            <a lang="ru" hreflang="ru" href="/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">RU</a>
+        </nav>
+<p class="article-deck"><p>How AI Co-Testing could help preserve product knowledge gained during manual testing.</p></p>    </header>
+    <div class="prose"><h2>1. How We Test Software Today</h2>
+<p>Traditionally, we divide testing into manual and automated testing based on how it is performed. Manual testing is especially valuable in the early stages of development, when the product is actively taking shape and requirements are changing. Automation, on the other hand, helps reduce the time and cost of running repetitive checks, such as regression tests.</p>
+<p>I used to be in favor of splitting QA engineers into Manual and Automation roles, since specialization can improve efficiency. Over time, though, my views changed a little, and I started looking at testing from the perspective of business needs. In my experience, combining manual testing and automation in the work of a single engineer can be particularly valuable.</p>
+<h2>2. The Hidden Cost of Manual Testing</h2>
+<p>Testing produces artifacts such as reports, bug reports, test scenarios, and so on. However, these often capture only a small part of what we learn about the product. Much of the context stays in the engineers' heads, becoming <em>tribal knowledge — information passed from person to person</em>.</p>
+<p>When I worked on test automation without being involved in manual testing, I had to explore the product's functionality all over again. And to avoid turning automated testing into an exercise in making checks green, I needed to understand what exactly was being checked and why. In the course of this exploration, a tester becomes, in a sense, partly a feature owner: they need to figure out how the product is expected to behave in each particular case. They try to see the whole picture and understand whether scenarios in different parts of the product contradict each other.</p>
+<p>Yet much of that picture remains in the engineer's head. Each new person has to build it from scratch, and different people may explore different corners of the product. That is a problem: we keep spending time on the same exploration and leave behind little documentation about what we are testing.</p>
+<p><img alt="A person buried under documentation, illustrating the hidden effort of capturing product knowledge." src="https://nassauwinter.github.io/images/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents/iamthedocumentation.jpg"></p>
+<h2>3. From Manual Testing to AI Co-Testing</h2>
+<p>Moving from traditional manual testing to AI Co-Testing could help address this problem. What do I mean by that? AI Co-Testing is a tester exploring a product together with AI tools that can record facts about the product and build a description of it based on interactions with it. The tester decides which direction to explore, while the AI agent helps with the exploration. An agent observing the person's actions or actively taking part in the exploration can gather more information and help draw some interim conclusions.</p>
+<p>With this approach, a significant portion of the testing artifacts could be created and populated automatically. The artifacts themselves can be familiar ones: screenshots, video recordings, logs, dumps, and reports. The main difference is a narrative that connects them and helps form a coherent understanding of the product, including the areas not yet explored. This knowledge can be stored at the level of an individual engineer, a team, a department, or the company, depending on how deeply AI is integrated into the workflow.</p>
+<h2>4. Potential Problems</h2>
+<p>I haven't yet seen a complete product that brings this workflow together in one place, much like an IDE does. But even now, we can imagine a session in which a person and an agent communicate through prompts and interact with the product in parallel, perhaps even through different interfaces.</p>
+<p><img alt="An overloaded person struggling to keep up with too many tasks." src="https://nassauwinter.github.io/images/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents/toobusy.png"></p>
+<p>Another challenge for the adoption of Co-Testing could be people's reluctance to work this way. I think something similar happened during the transition from drafting boards to CAD software. At first glance, engineers had to learn new tools just to produce the same drawings. But CAD made it possible to change designs much more quickly and automate the creation of specifications. The value turned out to be in flexibility and higher productivity. And I suspect that economic considerations will be the main driver of this transition as well.</p>
+<h2>5. Conclusion</h2>
+<p>The information gathered through Co-Testing could form the basis for a more comprehensive understanding of the product. This could not only improve test scenario coverage and automation but also provide more input for analysis.</p>
+<p>In the next part, I'd like to explore how the knowledge accumulated through AI Co-Testing could be used for agentic execution of test scenarios and how this could change the testing lifecycle as we know it.</p></div>
+<footer class="article-tags"><span>Filed under</span><span class="tag">QA</span><span class="tag">AI</span><span class="tag">Test Automation</span><span class="tag">AI Agents</span></footer></article>
+    </main>
+    <footer class="site-footer">
+        <span>© Petr Sharapenko · Petr was here</span>
+        <span>Made for curious minds.</span>
+    </footer>
+    <script src="/theme/js/header.js" defer></script>
+    <script src="/theme/js/theme.js" defer></script>
+</body>
+</html>

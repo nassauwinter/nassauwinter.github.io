@@ -7,6 +7,7 @@
 - [Обо мне](https://nassauwinter.github.io/ru/pages/about-petrs.html)
 
 ## Articles in English
+- [Rethinking the Testing Lifecycle in the Age of AI Agents — Part 1](https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html)
 - [Agentic Testing: What Works and What's Still Missing](https://nassauwinter.github.io/what-i-found-after-questioning-ai-test-automation.html)
 - [Are We Automating the Wrong Part of Testing?](https://nassauwinter.github.io/are-we-automating-the-wrong-part-of-testing.html)
 - [Open Source as an Opportunity for QA Engineers](https://nassauwinter.github.io/open-source-opportunity-for-qa-engineers.html)
@@ -16,9 +17,9 @@
 - [Github actions](https://nassauwinter.github.io/github-actions.html)
 - [Posting to GitHub pages](https://nassauwinter.github.io/posting-to-github-pages.html)
 - [My blog on GitHub pages](https://nassauwinter.github.io/my-blog-on-github-pages.html)
-- [My first steps in 3d printing](https://nassauwinter.github.io/my-first-steps-in-3d-printing.html)
 
 ## Статьи на русском
+- [Переосмысление жизненного цикла тестирования в эпоху AI-агентов — часть 1](https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html)
 - [Агентное тестирование: что уже работает, а что ещё предстоит решить](https://nassauwinter.github.io/ru/what-i-found-after-questioning-ai-test-automation.html)
 - [Мы автоматизируем не ту часть тестирования?](https://nassauwinter.github.io/ru/are-we-automating-the-wrong-part-of-testing.html)
 - [Open Source как возможность для развития QA-инженера](https://nassauwinter.github.io/ru/open-source-opportunity-for-qa-engineers.html)

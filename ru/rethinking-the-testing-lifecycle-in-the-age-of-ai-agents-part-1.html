@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="YFH5DTSnExBoCgCb0-vfu4gGdXLdSpx4n8xD8Jxr0NQ">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (_) {}
+    </script>
+    <title>Переосмысление жизненного цикла тестирования в эпоху AI-агентов — часть 1 · Petr was here</title>
+    <meta name="description" content="Как AI Co-Testing может помочь сохранять знания о продукте, получаемые в ходе ручного тестирования.">
+    <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Petr was here">
+    <meta property="og:title" content="Переосмысление жизненного цикла тестирования в эпоху AI-агентов — часть 1 · Petr was here">
+    <meta property="og:description" content="Как AI Co-Testing может помочь сохранять знания о продукте, получаемые в ходе ручного тестирования.">
+<meta property="og:url" content="https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">    <meta property="og:locale" content="ru_RU">
+    <link rel="alternate" hreflang="en" href="https://nassauwinter.github.io/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">
+    <link rel="alternate" hreflang="ru" href="https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Переосмысление жизненного цикла тестирования в эпоху AI-агентов — часть 1 · Petr was here">
+    <meta name="twitter:description" content="Как AI Co-Testing может помочь сохранять знания о продукте, получаемые в ходе ручного тестирования.">
+<link rel="alternate" href="https://nassauwinter.github.io/ru/feeds/all.atom.xml" type="application/atom+xml" title="Petr was here"><link rel="alternate" href="https://nassauwinter.github.io/ru/feeds/all.rss.xml" type="application/rss+xml" title="Petr was here">    <link rel="icon" type="image/svg+xml" href="/theme/favicon.svg">
+    <link rel="stylesheet" href="/theme/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#content">К содержимому</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="https://nassauwinter.github.io/ru/">Petr was here</a>
+            <div class="header-controls">
+                <span class="language-switch" role="group" aria-label="Язык">
+                    <a href="/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html" lang="en">EN</a><strong aria-current="page">RU</strong>
+                </span>
+                <span class="theme-switch" role="group" aria-label="Тема">
+                    <button class="theme-option" type="button" data-theme-choice="light" aria-label="Светлая тема" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                    </button>
+                    <button class="theme-option" type="button" data-theme-choice="dark" aria-label="Тёмная тема" aria-pressed="false">
+                        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+                    </button>
+                </span>
+            </div>
+            <nav aria-label="Основная навигация">
+                <div class="nav-primary">
+                    <a class="nav-home" href="https://nassauwinter.github.io/ru/">Статьи</a>
+                </div>
+                <div class="nav-actions">
+<a class="nav-page" href="https://nassauwinter.github.io/ru/pages/about-petrs.html">Обо мне</a><a class="nav-social" href="https://www.linkedin.com/in/nassauwinter/" target="_blank" rel="me noopener">LinkedIn</a>                </div>
+            </nav>
+        </div>
+    </header>
+    <main id="content" class="site-main">
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html#blogposting", "@type": "BlogPosting", "author": {"@id": "https://nassauwinter.github.io/#person", "@type": "Person", "alternateName": ["\u041f\u0451\u0442\u0440 \u0428\u0430\u0440\u0430\u043f\u0435\u043d\u043a\u043e", "Nassau Winter", "nassauwinter"], "name": "Petr Sharapenko", "sameAs": ["https://github.com/nassauwinter", "https://www.linkedin.com/in/nassauwinter/"], "url": "https://nassauwinter.github.io/pages/about-petrs.html"}, "datePublished": "2026-12-19T00:00:00+01:00", "description": "\u041a\u0430\u043a AI Co-Testing \u043c\u043e\u0436\u0435\u0442 \u043f\u043e\u043c\u043e\u0447\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0442\u044c \u0437\u043d\u0430\u043d\u0438\u044f \u043e \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0435, \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u043c\u044b\u0435 \u0432 \u0445\u043e\u0434\u0435 \u0440\u0443\u0447\u043d\u043e\u0433\u043e \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f.", "headline": "\u041f\u0435\u0440\u0435\u043e\u0441\u043c\u044b\u0441\u043b\u0435\u043d\u0438\u0435 \u0436\u0438\u0437\u043d\u0435\u043d\u043d\u043e\u0433\u043e \u0446\u0438\u043a\u043b\u0430 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f \u0432 \u044d\u043f\u043e\u0445\u0443 AI-\u0430\u0433\u0435\u043d\u0442\u043e\u0432 \u2014 \u0447\u0430\u0441\u0442\u044c 1", "inLanguage": "ru", "isPartOf": {"@id": "https://nassauwinter.github.io/#blog-ru"}, "mainEntityOfPage": "https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html", "url": "https://nassauwinter.github.io/ru/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html"}</script>
+<article class="article">
+    <header class="article-header">
+        <a class="back-link" href="https://nassauwinter.github.io/ru/">← Все статьи</a>
+        <div class="post-meta"><time datetime="2026-12-19T00:00:00+01:00">Sat 19 December 2026</time><span>QA</span><a href="https://nassauwinter.github.io/ru/pages/about-petrs.html">Пётр Шарапенко</a></div>
+        <h1>Переосмысление жизненного цикла тестирования в эпоху AI-агентов — часть 1</h1>
+        <nav aria-label="Переводы статьи" class="article-translations">
+            <a lang="en" hreflang="en" href="/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents-part-1.html">EN</a>
+        </nav>
+<p class="article-deck"><p>Как AI Co-Testing может помочь сохранять знания о продукте, получаемые в ходе ручного тестирования.</p></p>    </header>
+    <div class="prose"><h2>1. Как мы тестируем программное обеспечение сегодня</h2>
+<p>Традиционно мы разделяем тестирование по способу выполнения на ручное и автоматизированное. Ручное тестирование особенно ценно на ранних этапах разработки, когда продукт активно формируется и требования корректируются. Автоматизация же позволяет сократить время и стоимость выполнения повторяющихся проверок, регрессии.</p>
+<p>Когда-то я позитивно относился к разделению QA-инженеров на Manual и Automation, поскольку специализация позволяет выиграть в эффективности. Однако со временем мои взгляды немного изменились, и я начал смотреть на тестирование с точки зрения потребностей бизнеса. По моему опыту, сочетание ручного тестирования и автоматизации в работе одного инженера может быть особенно ценным.</p>
+<h2>2. Скрытая стоимость ручного тестирования</h2>
+<p>В результате тестирования получаются такие артефакты, как отчёты, баг-репорты, тестовые сценарии и т. д. Однако они зачастую являются лишь выжимкой из полученных знаний о продукте. Значительная часть контекста остаётся в головах инженеров, формируя <em>tribal knowledge — информацию, передаваемую из уст в уста</em>.</p>
+<p>Когда я занимался автоматизацией без участия в ручном тестировании, мне приходилось заново исследовать функциональность продукта. И чтобы автотесты не стали покраской проверок в зелёный цвет, было необходимо понимать, что именно проверяется и почему. Так в процессе исследования тестировщик в некотором смысле становится частично feature owner: ему необходимо разобраться, какое поведение продукта ожидается в каждом конкретном случае. Он пытается увидеть целостную картину и понять, не противоречат ли друг другу сценарии в разных частях продукта.</p>
+<p>Однако эта картина во многом остаётся в голове инженера. Каждый новый человек здесь строит её заново, причём разные люди могут исследовать разные уголки продукта. В этом есть проблема — мы снова и снова тратим время на одни и те же исследования и оставляем мало описаний тестируемого объекта.</p>
+<p><img alt="Человек, погребённый под документацией: иллюстрация скрытых усилий по сохранению знаний о продукте." src="https://nassauwinter.github.io/ru/images/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents/iamthedocumentation.jpg"></p>
+<h2>3. От ручного тестирования к AI Co-Testing</h2>
+<p>Решить эту проблему может помочь переход от простого Manual тестирования к AI Co-Testing. Что я имею в виду под этим? AI Co-Testing — это исследование продукта тестировщиком совместно с AI-инструментами, позволяющими регистрировать факты о продукте и формировать его описание на основе взаимодействия с ним. При этом тестировщик определяет направление исследования, а AI-агент помогает в его проведении. Агент, наблюдающий за действиями человека или активно вовлечённый в исследование, может собрать больше информации, помочь с некоторыми промежуточными выводами.</p>
+<p>При таком подходе значительная часть артефактов тестирования может создаваться и заполняться автоматически. Сами по себе артефакты могут быть привычными: скриншоты, видеозаписи, логи, дампы и отчёты. Главное отличие — связующее описание, которое помогает сформировать цельное понимание продукта, включая области, ещё не затронутые исследованием. Хранить эти знания можно на уровне отдельного инженера, команды, подразделения или компании — в зависимости от того, насколько AI интегрирован в рабочие процессы.</p>
+<h2>4. Потенциальные проблемы</h2>
+<p>Пока ещё я не видел полноценного продукта, реализующего рабочий процесс единообразно и в одном месте по аналогии с IDE. Но уже сейчас можно вообразить сессию, в которой человек и агент общаются посредством промптов и параллельно взаимодействуют с продуктом, возможно, даже через разные интерфейсы.</p>
+<p><img alt="Перегруженный человек, которому трудно справиться со слишком большим количеством задач." src="https://nassauwinter.github.io/ru/images/rethinking-the-testing-lifecycle-in-the-age-of-ai-agents/toobusy.png"></p>
+<p>Отдельной проблемой для развития подхода Co-Testing может стать нежелание людей работать в таком формате. Мне кажется, что что-то подобное происходило во время перехода от черчения на кульманах к черчению в CAD-программах. На первый взгляд, инженерам пришлось осваивать новые инструменты, чтобы получать те же чертежи. Однако CAD позволил значительно быстрее вносить изменения в дизайн и автоматизировать создание спецификаций. Ценность оказалась в гибкости и более высокой производительности труда. И я предполагаю, что основным драйвером развития этого процесса окажется экономическая целесообразность.</p>
+<h2>5. Заключение</h2>
+<p>Накопленная в процессе Co-Testing информация потенциально позволит создать основу для более всеобъемлющего представления о продукте. Это позволит не только улучшить покрытие тестовыми сценариями и автоматизацию, но и дать больше входных данных для аналитики.</p>
+<p>В следующей части я хотел бы рассмотреть, как накопленные в процессе AI Co-Testing знания могут использоваться для агентного выполнения тестовых сценариев и как это может изменить привычный жизненный цикл тестирования.</p></div>
+<footer class="article-tags"><span>Теги</span><span class="tag">QA</span><span class="tag">AI</span><span class="tag">Test Automation</span><span class="tag">AI Agents</span></footer></article>
+    </main>
+    <footer class="site-footer">
+        <span>© Пётр Шарапенко · Petr was here</span>
+        <span>Для любознательных.</span>
+    </footer>
+    <script src="/theme/js/header.js" defer></script>
+    <script src="/theme/js/theme.js" defer></script>
+</body>
+</html>
